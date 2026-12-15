@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 295" font-family="system-ui,sans-serif" font-size="19" fill="#14282a">
+<title>Two matched shocks, USD</title>
+<rect x="12" y="10" width="18" height="18" fill="#9d532d"/><text x="40" y="26">Note alone</text><rect x="190" y="10" width="18" height="18" fill="#005f51"/><text x="218" y="26">With CDS</text>
+<path stroke="#cedbd8" d="M180 50V250 M360 50V250 M540 50V250 M720 50V250"/>
+<text x="10" y="102">Spreads</text><text x="10" y="126">+25 bp</text>
+<text x="10" y="201">Rates</text><text x="10" y="225">+100 bp</text>
+<path fill="#9d532d" d="M586.07 72H720V102H586.07Z M192.09 174H720V204H192.09Z"/>
+<rect x="192.09" y="209" width="527.91" height="30" fill="#005f51"/><circle cx="720" cy="122" r="5" fill="#005f51"/>
+<g text-anchor="end"><text x="576" y="95">−$11,160.92</text><text x="705" y="129" fill="#005f51">+$0.02</text><text x="710" y="196" fill="white">−$43,992.75</text><text x="710" y="231" fill="white">−$43,992.75</text></g>
+<g text-anchor="middle" fill="#456160"><text x="180" y="279">−45k</text><text x="360" y="279">−30k</text><text x="540" y="279">−15k</text><text x="720" y="279">0</text></g></svg>

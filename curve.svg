@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="system-ui,sans-serif" font-size="20" fill="#14282a">
+<title>Default probability by maturity and associated par spread</title>
+<path stroke="#cedbd8" d="M18 66H742 M18 118H742 M18 170H742 M18 222H742"/>
+<g text-anchor="middle"><rect x="57" y="209.0647842" width="86" height="12.9352158" fill="#006456"/><text x="100" y="197.0647842" font-weight="700">1.00%</text><text x="100" y="251">1Y</text><text x="100" y="280" fill="#456160">60.23 bp</text>
+<rect x="242" y="171.026272" width="86" height="50.973728" fill="#006456"/><text x="285" y="159.026272" font-weight="700">3.92%</text><text x="285" y="251">3Y</text><text x="285" y="280" fill="#456160">79.86 bp</text>
+<rect x="427" y="122.051255" width="86" height="99.948745" fill="#006456"/><text x="470" y="110.051255" font-weight="700">7.69%</text><text x="470" y="251">5Y</text><text x="470" y="280" fill="#456160">94.97 bp</text>
+<rect x="612" y="63.524058999999994" width="86" height="158.475941" fill="#006456"/><text x="655" y="51.524058999999994" font-weight="700">12.19%</text><text x="655" y="251">7Y</text><text x="655" y="280" fill="#456160">108.93 bp</text></g></svg>

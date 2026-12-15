@@ -1,0 +1,7 @@
+scenario,note_usd,hedged_usd
+parallel_minus_25bp,11386.58,0.02
+parallel_plus_25bp,-11160.92,0.02
+parallel_plus_50bp,-22100.73,0.06
+steepener,-4509.16,0.04
+rates_plus_100bp_refit,-43992.75,-43992.75
+immediate_default,-600000.00,4943.62

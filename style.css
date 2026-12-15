@@ -1,0 +1,17 @@
+:root{--ink:#14282a;--muted:#456160;--line:#cedbd8;--green:#005f51;background:#f6f8f3;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+body{max-width:60rem;margin:auto;padding:0 5vw}
+a{color:var(--green);text-underline-offset:.23em}a:hover,summary:hover{color:#a44116}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+header,footer{padding:1.4rem 0;font-size:.93rem}header{border-bottom:1px solid var(--line)}header a{text-decoration:none;font-weight:600}header>a{font:1.5rem Georgia,serif}
+.intro,section{padding:clamp(2.2rem,6vw,4.3rem) 0;border-bottom:1px solid var(--line)}
+h1,h2{font:normal clamp(2.1rem,5vw,3.5rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:.25em 0 .52em}
+h1{font-size:clamp(2.6rem,9vw,6.4rem);margin-bottom:.3em}
+p{max-width:72ch}.lead{font-size:clamp(1.09rem,2vw,1.35rem);max-width:60ch;color:var(--muted)}
+.tag{font-size:.78rem;text-transform:uppercase;color:var(--green);font-weight:700;letter-spacing:.14em;margin:0}
+.button,.link{display:inline-block;font-weight:600;margin:1rem 1rem 0 0}.button{background:var(--green);color:white;text-decoration:none;padding:.72rem 1rem;border-radius:.3rem}.button:hover{color:white;background:#133c38}
+figure,table,.stats{margin:2rem 0;background:white;border:1px solid var(--line);border-radius:.45rem}figure{padding:1.3rem}img{width:100%;height:auto;display:block}
+figcaption,.note,footer,caption{font-size:.92rem;color:var(--muted)}figcaption{margin-top:.6rem}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.7rem;border-bottom:1px solid var(--line)}thead{background:#dcf0e8}th:first-child,caption{text-align:left}caption{padding-bottom:.5rem}tbody th{font-weight:500}
+details{background:#e2f0e9;padding:1rem;border-radius:.4rem;margin-top:1.4rem}summary{cursor:pointer;color:var(--green);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:1.3rem;gap:1rem}.stats b{display:block;font-size:2.25rem;color:var(--green)}
+@media(max-width:560px){figure{padding:.55rem}td,th{padding:.48rem .25rem}table,nav{font-size:.82rem}.stats{grid-template-columns:1fr}.stats b{font-size:1.6rem}nav{gap:.75rem}}
