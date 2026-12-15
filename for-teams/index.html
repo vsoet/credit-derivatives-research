@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A proposed offline CDS and CLN valuation workbench for credit desks and model validation teams.">
+<title>For Teams · Credit Derivatives Pricing &amp; Risk</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">vsoet</a><nav aria-label="Site"><a href="../">Research</a><a href="../#checks">Validation evidence</a><a href="./" aria-current="page">For Teams</a></nav></header>
+<main>
+<div class="intro">
+<p class="tag">For Teams &nbsp; / &nbsp; Early evaluation</p>
+<h1>Credit valuation workbench</h1>
+<p class="lead">Reproduce a CDS or credit-linked note valuation, explain why two numbers differ, and give the next reviewer enough evidence to rerun the check.</p>
+<p>The public research is available now. The desktop workbench and commercial licenses are proposed; no trial installer or checkout is available.</p>
+<a class="button" href="#pilot">Discuss a diagnostic pilot ↓</a>
+<a class="link" href="../#hedge">Explore the synthetic study →</a>
+</div>
+<section id="workflow">
+<p class="tag">01 &nbsp; / &nbsp; Proposed workflow</p>
+<h2>From trade inputs to a repeatable comparison</h2>
+<p><strong>Inputs:</strong> A trade CSV with instrument terms, currency, valuation date and notional; dated CDS quotes and discount factors; recovery, calendar, day-count and settlement conventions; and optional reference valuations for reconciliation.</p>
+<p><strong>Outputs:</strong> Clean price or upfront where applicable, accrued premium and cash settlement, curve repricing residuals, a dated cash-flow trace, spread and rate sensitivity attribution, and a CSV report with assumptions and input fingerprints. A command-line replay and spreadsheet export are planned.</p>
+<p><strong>Deployment goal:</strong> A standalone desktop application and command-line runner with no cloud service, telemetry or runtime AI dependencies. Offline installation, license verification, offline operation and repeatability would be tested before shipment.</p>
+</section>
+<section id="evidence">
+<p class="tag">02 &nbsp; / &nbsp; What you can check today</p>
+<h2>Read the public evidence first</h2>
+<p>Start with the <a href="../#hedge">synthetic CLN/CDS hedge study</a> and <a href="../scenarios.csv" download>download the scenario results</a>. The <a href="../#checks">historical CDS reconciliation</a> reports 50,148 selected USD cases across seven trade dates and explains the scope and calendar convention. It is research evidence, not a distributable test pack, a general ISDA compliance certification, or evidence of trading performance.</p>
+</section>
+<section id="licensing">
+<p class="tag">03 &nbsp; / &nbsp; Proposed licensing</p>
+<h2>For the desk or the validation team</h2>
+<h3>Desk Pro · $600–$1,200 per seat per month</h3>
+<p>For credit desks that need local curve construction, CDS and CLN valuation, hedge sizing and shareable scenario reports.</p>
+<h3>Model Risk / Validation · $20,000–$45,000 per year</h3>
+<p>For independent validation teams that need batch regression, a trace from inputs to discrepancies, configurable convention checks, and evidence export for internal review.</p>
+<p class="note">Illustrative USD ranges, not live offers. Features, support, data rights, deployment and terms would be confirmed before contracting. Reports would support internal review; they would not establish regulatory compliance.</p>
+</section>
+<section id="pilot">
+<p class="tag">04 &nbsp; / &nbsp; Start with a narrow scope</p>
+<h2>Bring one reconciliation problem</h2>
+<p><strong>Proposed local evaluation:</strong> A 14-day test on an agreed synthetic or sanitized fixture, once a verified offline build is ready. No installer is available today.</p>
+<p><strong>Diagnostic pilot:</strong> An illustrative $2,500–$5,000 fixed fee for one scoped reconciliation over one to two weeks. Agree on the products, conventions and acceptance criteria up front, then receive a discrepancy report and a reproducible run. The agreed pilot fee can be credited in full toward a first annual license, subject to written terms.</p>
+<a class="button" href="https://github.com/vsoet/credit-derivatives-research/issues/new?title=Team%20evaluation%20inquiry">Ask about a pilot on GitHub ↗</a>
+<p class="note">GitHub issues are public. Share only a generic description of the workflow. Do not post trade terms, files, credentials, client data or other confidential information.</p>
+</section>
+</main>
+<footer><span>vsoet &nbsp; / &nbsp; Credit research</span><a href="../">Back to the research ↗</a></footer>
+</body>
+</html>
