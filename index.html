@@ -1,62 +1,36 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A synthetic USD credit study comparing a single-name CDS hedge across spread, rate and default scenarios.">
-<title>Credit Derivatives Pricing &amp; Risk · vsoet</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><a href="https://github.com/vsoet">vsoet</a><nav><a href="#hedge">Hedge</a><a href="#curve">Curve</a><a href="#checks">Checks</a><a href="for-teams/">For Teams</a></nav></header>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit derivatives pricing &amp; risk · Victor Soetens</title>
+<meta name="description" content="Research on hedging, pricing and the evidence needed to explain disputed USD credit valuations.">
+<link rel="stylesheet" href="./style.css">
+</head><body>
+<header><a href="./">Victor Soetens</a><nav aria-label="Main"><a aria-current="page" href="./">Overview</a><a href="./research/">Research</a><a href="./case-studies/">Case studies</a><a href="./validation/">Validation</a><a href="./for-teams/">For teams</a><a href="./about/">About</a></nav></header>
 <main>
-<div class="intro">
-<p class="tag">Quantitative finance &nbsp; / &nbsp; USD credit</p>
+<div class="hero split"><div><p class="tag">Quantitative finance &nbsp; / &nbsp; USD credit</p>
 <h1>Credit derivatives<br>pricing &amp; risk</h1>
-<p class="lead">How much risk remains after hedging a credit-linked note? A single credit default swap reduced an $11,161 spread loss to a two-cent gain. A separate interest-rate shock still cost the hedged position $43,993.</p>
-<a class="button" href="#hedge">Explore the results ↓</a>
-<a class="link" href="scenarios.csv" download>Download selected results · CSV</a>
-</div>
-<section id="hedge">
-<p class="tag">01 &nbsp; / &nbsp; Matched scenarios</p>
-<h2>One note, one fixed hedge</h2>
-<p>A fictional five-year note pays a 3.968839% annual coupon on $1 million. The investor buys $1,008,239.36 of five-year protection on the same name. Both portfolios face identical shocks, with the hedge size fixed throughout.</p>
-<figure><img src="hedge.svg" width="760" height="295" alt="Spread widening of 25 basis points costs the note $11,160.92 and leaves a two-cent hedged gain. A 100 basis point rate rise costs both portfolios $43,992.75."><figcaption>Figure 1 &nbsp;·&nbsp; Change in value in USD. Negative values are losses. Each shock starts from the same base portfolio.</figcaption></figure>
-<table>
-<caption>Selected scenarios · USD profit and loss</caption>
-<thead><tr><th>Shock</th><th>Note alone</th><th>With CDS</th></tr></thead>
-<tbody>
-<tr><th>Spreads −25 bp</th><td>+11,386.58</td><td>+0.02</td></tr>
-<tr><th>Spreads +25 bp</th><td>−11,160.92</td><td>+0.02</td></tr>
-<tr><th>Spreads +50 bp</th><td>−22,100.73</td><td>+0.06</td></tr>
-<tr><th>Steeper curve</th><td>−4,509.16</td><td>+0.04</td></tr>
-<tr><th>Rates +100 bp</th><td>−43,992.75</td><td>−43,992.75</td></tr>
-<tr><th>Immediate default</th><td>−600,000.00</td><td>+4,943.62</td></tr>
-</tbody></table>
-<p><strong>Reconcile a valuation on your own inputs?</strong> <a href="for-teams/">Explore the proposed offline workbench →</a></p>
-<p class="note">One basis point (bp) equals 0.01 percentage point. The steepener moves the 1-, 3-, 5- and 7-year quotes by −15, −5, +10 and +20 bp. The rates scenario refits credit to the original quotes.</p>
-<h3>Why the results differ</h3>
-<p>The hedge offsets the note’s sensitivity to a small parallel spread move. The note also promises principal at maturity, so a higher discount rate can reduce its value even when credit spreads stay fixed. The near-zero twist result is specific to this example.</p>
-<details><summary>Check the default payoff</summary><p>At 40% recovery, immediate default costs the note 60% of $1 million. Protection pays 60% of $1,008,239.36. The difference is 0.60 × $8,239.36 = $4,943.616, rounded to $4,943.62. The hedge buys slightly more protection than the principal at risk.</p></details>
-</section>
-<section id="curve">
-<p class="tag">02 &nbsp; / &nbsp; Calibration</p>
-<h2>From quoted spreads to default risk</h2>
-<p>The four synthetic CDS quotes imply a 7.69% cumulative probability of default by year five under the pricing model. This is a risk-neutral quantity. Realised default frequencies could differ.</p>
-<figure><img src="curve.svg" width="760" height="300" alt="Model-implied cumulative default probability rises from 1.00% at one year to 3.92% at three years, 7.69% at five years and 12.19% at seven years."><figcaption>Figure 2 &nbsp;·&nbsp; Cumulative risk-neutral default probability at the four calibration maturities. The lower labels show annual CDS par spreads.</figcaption></figure>
-<p>The largest absolute repricing error was 8.56 × 10<sup>−14</sup> per dollar of notional. A two-year CDS excluded from the fit had a model par spread of 74.962041 bp. That value illustrates interpolation between observed maturities.</p>
-<details><summary>Read the assumptions</summary><p>The example uses a flat 3% discount rate, quarterly aligned cash flows, 40% recovery and piecewise-constant default intensity. Default settles immediately. The model assumes a default-free note issuer and protection seller. The comparison excludes trading costs and liquidity effects.</p></details>
-</section>
-<section id="checks">
-<p class="tag">03 &nbsp; / &nbsp; Validation</p>
-<h2>Checking the CDS calculations</h2>
-<p>A separate historical comparison covered seven USD trade dates from the <a href="https://www.cdsmodel.com/rfr-test-grids.html">ISDA RFR test grids</a>. It checked cash settlement, clean upfront, clean price and accrued premium.</p>
-<div class="stats"><div><b>50,148</b>USD cases checked</div><div><b>7</b>Trade dates</div><div><b>0</b>Failed cases</div></div>
-<p>The largest absolute monetary error after normalisation was below 6.76 × 10<sup>−11</sup>, against a tolerance of 10<sup>−8</sup>. Prices were divided by 100 and dollar amounts by notional. Upfront was compared as a fraction.</p>
-<details><summary>Why 7,164 raw date fields differed</summary><p>On 30 April 2021 the calendar-day step-in was Saturday 1 May. The spreadsheet displayed Monday 3 May as its start date. The comparison applied the following-business-day convention to the display field while preserving the pricing date. The raw difference affected every case on that date.</p></details>
-<p class="note">The historical checks cover the specified CDS calculations only. They do not validate the note, demonstrate trading performance or establish general ISDA compliance. See the <a href="https://www.cdsmodel.com/documentation.html">standard model documentation</a>.</p>
-</section>
+<p class="lead">Two valuations differ by just $41.14. A second trade reveals a $1,250 discrepancy. What can we prove about its cause?</p><div class="links"><a class="button" href="case-studies/">Read the case study →</a><a href="sample-investigation.pdf">Sample report · PDF</a></div></div><figure class="chart">
+<p class="tag">Synthetic case &nbsp; / &nbsp; USD</p>
+<div class="number">−$41.14</div>
+<p>Reported note value less control</p>
+<svg viewBox="0 0 330 196" role="img" aria-label="The alternative market reduces value by 1,291 dollars and 14 cents. A positive residual of 1,250 dollars brings the net difference to minus 41 dollars and 14 cents.">
+<path d="M0 20H330 M0 162H330" stroke="#73928c" stroke-dasharray="3 4"/>
+<path d="M94 162H122 M207 24.52H235" stroke="#b4d9cb"/>
+<g fill="#fff" font-size="14" text-anchor="middle">
+<rect x="7" y="20" width="87" height="142" rx="2" fill="#f5b685"/>
+<rect x="121" y="24.52" width="87" height="137.48" rx="2" fill="#81d9b7"/>
+<rect x="235" y="20" width="87" height="4.52" fill="#fff"/>
+<text x="50" y="100" fill="#14282a">−1,291.14</text><text x="164" y="100" fill="#14282a">+1,250.00</text><text x="279" y="47">−41.14</text>
+<text x="50" y="186">Market</text><text x="164" y="186">Residual</text><text x="279" y="186">Net</text></g></svg>
+<figcaption>The market effect and the unexplained amount have opposite signs. A $500 threshold on the net difference alone would miss the case.</figcaption></figure></div>
+<div class="stats"><a href="validation/#grids"><b>50,148</b>Historical CDS grid rows</a><a href="validation/#numerics"><b>320</b>Funded instrument checks</a><a href="case-studies/#portfolio"><b>250</b>Positions in a replay</a><a href="validation/#logic"><b>600</b>Synthetic decision checks</a></div>
+<section><p class="tag">Research questions</p><h2>What does the evidence support?</h2>
+<div class="cards">
+<article id="hedge"><a href="research/#hedge">What does a CDS hedge?</a><p>A $1 million note retains almost $44,000 of rate exposure in one stress, even though the spread hedge comes within cents.</p></article>
+<article id="curve"><a href="research/#curve">What do spreads imply?</a><p>Follow four fictional market quotes to a five-year risk-neutral default probability of 7.69%.</p></article>
+<article id="checks"><a href="validation/">How were prices checked?</a><p>Compare historical settlement calculations and see why a Sunday accrual boundary moved a synthetic swap price.</p></article>
+</div></section>
+<aside><strong>For valuation teams</strong><p>Review the scope, deliverables and limits of a proposed diagnostic pilot. <a href="for-teams/">Discuss one reconciliation →</a></p></aside>
 </main>
-<footer><span>vsoet &nbsp; / &nbsp; Selected research</span><a href="https://github.com/vsoet/credit-derivatives-research">Public repository ↗</a></footer>
+<footer><span>Victor Soetens &nbsp; / &nbsp; Credit research · December 2026</span><a href="https://github.com/vsoet/credit-derivatives-research">Public research on GitHub ↗</a></footer>
 </body></html>
-

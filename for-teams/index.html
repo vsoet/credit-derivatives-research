@@ -1,53 +1,18 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A proposed offline CDS and CLN valuation workbench for credit desks and model validation teams.">
-<title>For Teams · Credit Derivatives Pricing &amp; Risk</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent credit valuation investigations · Victor Soetens</title>
+<meta name="description" content="A scoped diagnostic pilot for valuation teams investigating a disputed USD credit price.">
 <link rel="stylesheet" href="../style.css">
-</head>
-<body>
-<header><a href="../">vsoet</a><nav aria-label="Site"><a href="../">Research</a><a href="../#checks">Validation evidence</a><a href="./" aria-current="page">For Teams</a></nav></header>
+</head><body>
+<header><a href="../">Victor Soetens</a><nav aria-label="Main"><a href="../">Overview</a><a href="../research/">Research</a><a href="../case-studies/">Case studies</a><a href="../validation/">Validation</a><a aria-current="page" href="../for-teams/">For teams</a><a href="../about/">About</a></nav></header>
 <main>
-<div class="intro">
-<p class="tag">For Teams &nbsp; / &nbsp; Early evaluation</p>
-<h1>Credit valuation workbench</h1>
-<p class="lead">Reproduce a CDS or credit-linked note valuation, explain why two numbers differ, and give the next reviewer enough evidence to rerun the check.</p>
-<p>The public research is available now. The desktop workbench and commercial licenses are proposed; no trial installer or checkout is available.</p>
-<a class="button" href="#pilot">Discuss a diagnostic pilot ↓</a>
-<a class="link" href="../#hedge">Explore the synthetic study →</a>
-</div>
-<section id="workflow">
-<p class="tag">01 &nbsp; / &nbsp; Proposed workflow</p>
-<h2>From trade inputs to a repeatable comparison</h2>
-<p><strong>Inputs:</strong> A trade CSV with instrument terms, currency, valuation date and notional; dated CDS quotes and discount factors; recovery, calendar, day-count and settlement conventions; and optional reference valuations for reconciliation.</p>
-<p><strong>Outputs:</strong> Clean price or upfront where applicable, accrued premium and cash settlement, curve repricing residuals, a dated cash-flow trace, spread and rate sensitivity attribution, and a CSV report with assumptions and input fingerprints. A command-line replay and spreadsheet export are planned.</p>
-<p><strong>Deployment goal:</strong> A standalone desktop application and command-line runner with no cloud service, telemetry or runtime AI dependencies. Offline installation, license verification, offline operation and repeatability would be tested before shipment.</p>
-</section>
-<section id="evidence">
-<p class="tag">02 &nbsp; / &nbsp; What you can check today</p>
-<h2>Read the public evidence first</h2>
-<p>Start with the <a href="../#hedge">synthetic CLN/CDS hedge study</a> and <a href="../scenarios.csv" download>download the scenario results</a>. The <a href="../#checks">historical CDS reconciliation</a> reports 50,148 selected USD cases across seven trade dates and explains the scope and calendar convention. It is research evidence, not a distributable test pack, a general ISDA compliance certification, or evidence of trading performance.</p>
-</section>
-<section id="licensing">
-<p class="tag">03 &nbsp; / &nbsp; Proposed licensing</p>
-<h2>For the desk or the validation team</h2>
-<h3>Desk Pro · CHF 600–1,200 per seat per month</h3>
-<p>For credit desks that need local curve construction, CDS and CLN valuation, hedge sizing and shareable scenario reports.</p>
-<h3>Model Risk / Validation · CHF 20,000–45,000 per year</h3>
-<p>For independent validation teams that need batch regression, a trace from inputs to discrepancies, configurable convention checks, and evidence export for internal review.</p>
-<p class="note">Illustrative CHF ranges, not live offers. Features, support, data rights, deployment and terms would be confirmed before contracting. Reports would support internal review; they would not establish regulatory compliance.</p>
-</section>
-<section id="pilot">
-<p class="tag">04 &nbsp; / &nbsp; Start with a narrow scope</p>
-<h2>Bring one reconciliation problem</h2>
-<p><strong>Proposed local evaluation:</strong> A 14-day test on an agreed synthetic or sanitized fixture, once a verified offline build is ready. No installer is available today.</p>
-<p><strong>Diagnostic pilot:</strong> An illustrative CHF 2,500–5,000 fixed fee for one scoped reconciliation over one to two weeks. Agree on the products, conventions and acceptance criteria up front, then receive a discrepancy report and a reproducible run. The agreed pilot fee can be credited in full toward a first annual license, subject to written terms.</p>
-<a class="button" href="https://github.com/vsoet/credit-derivatives-research/issues/new?title=Team%20evaluation%20inquiry">Ask about a pilot on GitHub ↗</a>
-<p class="note">GitHub issues are public. Share only a generic description of the workflow. Do not post trade terms, files, credentials, client data or other confidential information.</p>
-</section>
+<div class="hero"><p class="tag">For teams &nbsp; / &nbsp; Diagnostic pilot</p><h1>Why do two credit valuations disagree?</h1><p class="lead">Bring one USD credit default swap or credit-linked note reconciliation. The goal is to explain the difference, identify competing explanations and specify which record could settle the question.</p><div class="links"><a class="button" href="../sample-investigation.pdf">View a sample report · PDF</a><a href="#pilot">Pilot scope and fee ↓</a></div></div><section id="workflow"><p class="tag">01 &nbsp; / &nbsp; Scope</p><h2>What your team receives</h2><p>For valuation consultancies, product controllers and financial software teams comparing two sets of prices.</p>
+<h3>Agree on the question</h3><p>Choose one valuation date, supported contract terms, the two marks, source cutoffs and acceptance tolerances. Start with synthetic or sanitised material and agree on a secure transfer process before exchanging any files.</p>
+<h3>Reconstruct the difference</h3><p>Compare the marks under consistent market inputs and document any remaining difference. If several explanations fit, the report shows the alternatives and the most useful follow-up evidence.</p>
+<h3>Review the findings</h3><p>The proposed deliverables are a discrepancy report, a table of reconciled values, a record of assumptions and a review session. Define any independent replay requirements in writing before the engagement.</p></section><section id="pilot"><p class="tag">02 &nbsp; / &nbsp; Initial enquiry</p><h2>One scoped investigation</h2><p><strong>Indicative fixed fee of CHF 2,500–5,000</strong> for an agreed diagnostic over one to two weeks. Scope, timing, permissions and pricing are subject to written agreement. This is an early research service proposal. No commercial installer or subscription is available.</p>
+<p><a href="../validation/">Inspect the validation evidence</a> or <a href="../case-studies/">read the synthetic investigation</a> before deciding whether the scope fits.</p>
+<aside><strong>First email</strong><p>Share your role, instrument type and the question you want answered. Please omit trade terms, files, client names, market data and credentials.</p><div class="links"><a class="button" href="mailto:victor.soetens@gmail.com?subject=Credit%20valuation%20pilot">Email Victor Soetens</a><a href="mailto:victor.soetens@gmail.com">victor.soetens@gmail.com</a></div></aside></section>
 </main>
-<footer><span>vsoet &nbsp; / &nbsp; Credit research</span><a href="../">Back to the research ↗</a></footer>
-</body>
-</html>
+<footer><span>Victor Soetens &nbsp; / &nbsp; Credit research · December 2026</span><a href="https://github.com/vsoet/credit-derivatives-research">Public research on GitHub ↗</a></footer>
+</body></html>

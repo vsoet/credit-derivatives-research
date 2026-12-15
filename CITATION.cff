@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the public credit research when referencing its results."
+title: "Credit derivatives pricing and risk"
+authors:
+  - family-names: "Soetens"
+    given-names: "Victor"
+url: "https://vsoet.github.io/credit-derivatives-research/"
+date-released: "2026-12-15"

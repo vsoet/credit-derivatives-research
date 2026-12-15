@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validation evidence · Victor Soetens</title>
+<meta name="description" content="Scope, results and limitations of analytic, historical and synthetic checks.">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header><a href="../">Victor Soetens</a><nav aria-label="Main"><a href="../">Overview</a><a href="../research/">Research</a><a href="../case-studies/">Case studies</a><a aria-current="page" href="../validation/">Validation</a><a href="../for-teams/">For teams</a><a href="../about/">About</a></nav></header>
+<main>
+<div class="hero"><p class="tag">Validation &nbsp; / &nbsp; December 2026</p><h1>How the numbers were checked</h1><p class="lead">Each check answers a different question. Historical grids compare standard contract calculations. Synthetic tests isolate pricing, attribution and reconstruction behaviour.</p></div><section id="grids">
+<p class="tag">01 &nbsp; / &nbsp; Validation</p>
+<h2>Checking the CDS calculations</h2>
+<p>A separate historical comparison covered seven USD trade dates from the <a href="https://www.cdsmodel.com/rfr-test-grids.html">ISDA RFR test grids</a>. It checked cash settlement, clean upfront, clean price and accrued premium.</p>
+<div class="stats"><div><b>50,148</b>USD cases checked</div><div><b>7</b>Trade dates</div><div><b>0</b>Failed cases</div></div>
+<p>The largest absolute monetary error after normalisation was below 6.76 × 10<sup>−11</sup>, against a tolerance of 10<sup>−8</sup>. Prices were divided by 100 and dollar amounts by notional. Upfront was compared as a fraction.</p>
+<details><summary>Why 7,164 raw date fields differed</summary><p>On 30 April 2021 the calendar-day step-in was Saturday 1 May. The spreadsheet displayed Monday 3 May as its start date. The comparison applied the following-business-day convention to the display field while preserving the pricing date. The raw difference affected every case on that date.</p></details>
+<p class="note">The historical checks cover the specified CDS calculations only. They do not validate the note, demonstrate trading performance or establish general ISDA compliance. See the <a href="https://www.cdsmodel.com/documentation.html">standard model documentation</a>.</p>
+</section>
+<section id="numerics"><p class="tag">02 &nbsp; / &nbsp; Numerical checks</p><h2>A second pricing path</h2><table><caption>Maximum absolute differences · separate studies</caption><thead><tr><th>Comparison</th><th>Cases</th><th>Error</th></tr></thead><tbody><tr><th>Flat CDS legs</th><td>8</td><td>2.78 × 10⁻¹⁷</td></tr><tr><th>Credit curve fit</th><td>4 nodes</td><td>8.56 × 10⁻¹⁴</td></tr><tr><th>Funded notes</th><td>320</td><td>&lt; $0.01 / $1m</td></tr><tr><th>Strata CDS</th><td>16</td><td>&lt; $0.01</td></tr></tbody></table>
+<p>The first two rows use values per dollar of notional. The funded-note check builds cash flows separately and uses numerical integration. Both implementations use the same calibrated curves. It checks payoff calculations under those inputs.</p>
+<h3>A Sunday boundary changed the answer</h3>
+<p>One $800,000 swap was repriced using <a href="https://strata.opengamma.io/apidocs/com/opengamma/strata/pricer/credit/IsdaCdsProductPricer.html">OpenGamma Strata</a> 2.12.78 across two dates, two market labels and four scenarios. The first date has identical inputs under both labels. Each implementation fitted credit separately from the same par quotes and discount factors.</p>
+<p>Using Sunday 20 December 2026 as the initial accrual date instead of Monday 21 December changed the comparison by roughly 11–19 cents. Aligning the weekday convention brought all 16 differences below one cent. This test covers a single synthetic CDS and does not validate note prices.</p></section><section id="logic"><p class="tag">03 &nbsp; / &nbsp; Reconstruction</p><h2>When several answers fit</h2><p>In 1,000 small synthetic problems, enumerating the possible allocations gave the same feasibility decisions and endpoints as the investigation calculation.</p>
+<p>In a separate 600-case exercise, all expected market choices and decision categories matched. The six families cover clean cases, market changes, single adjustments, unsupported changes, ambiguous splits and offsetting effects. Prices repeat across cases. These checks cannot estimate an error rate on customer disputes.</p>
+<aside><strong>Still open</strong><p>External institutional marks, an independently blinded human comparison and deployment in a customer environment remain untested. <a href="../case-studies/#portfolio">See the scope of the timing experiment.</a></p></aside></section>
+</main>
+<footer><span>Victor Soetens &nbsp; / &nbsp; Credit research · December 2026</span><a href="https://github.com/vsoet/credit-derivatives-research">Public research on GitHub ↗</a></footer>
+</body></html>
